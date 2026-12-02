@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A focused, dark-themed student study planner.">
+  <title>StudySpace — Student Study Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="StudySpace home">
+        <span class="brand-mark">S</span><span>Study<span class="brand-light">Space</span></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#tasks"><span>✓</span> My tasks</a>
+        <a class="nav-link" href="#focus"><span>◷</span> Focus timer</a>
+        <a class="nav-link" href="#notes"><span>▤</span> Quick notes</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="quote-card">
+          <span class="quote-icon">✦</span>
+          <p>“Small steps every day add up to big results.”</p>
+          <span class="quote-by">— Keep going</span>
+        </div>
+        <div class="profile">
+          <div class="avatar">S</div>
+          <div><strong>Student workspace</strong><small>Your personal planner</small></div>
+          <span class="profile-dot"></span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">S</span> StudySpace</div>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="top-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-button" id="clearCompletedBtn" title="Clear completed tasks" aria-label="Clear completed tasks">⌫</button>
+        </div>
+      </header>
+
+      <section class="welcome-row" id="overview">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR LEARNING DASHBOARD</div>
+          <h1>Make today <span>count.</span></h1>
+          <p class="welcome-copy">A little progress each day leads to big results. Stay focused and keep moving.</p>
+        </div>
+        <div class="date-card">
+          <div class="date-icon">◷</div>
+          <div><small>TODAY'S DATE</small><strong id="fullDate"></strong></div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Study statistics">
+        <article class="stat-card">
+          <div class="stat-top"><span>Tasks completed</span><span class="stat-icon green">✓</span></div>
+          <div class="stat-value" id="completedCount">0</div>
+          <div class="stat-foot"><span class="tiny-dot green-bg"></span> Keep up the momentum</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Pending tasks</span><span class="stat-icon purple">◷</span></div>
+          <div class="stat-value" id="pendingCount">0</div>
+          <div class="stat-foot"><span class="tiny-dot purple-bg"></span> One step at a time</div>
+        </article>
+        <article class="stat-card progress-stat">
+          <div class="stat-top"><span>Overall progress</span><span class="stat-icon blue">↗</span></div>
+          <div class="stat-value"><span id="progressPercent">0</span><small>%</small></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel tasks-panel" id="tasks">
+          <div class="panel-heading">
+            <div><div class="eyebrow">STAY ON TRACK</div><h2>Study tasks</h2></div>
+            <button class="primary-button" id="openTaskForm"><span>＋</span> Add task</button>
+          </div>
+          <form class="task-form hidden" id="taskForm">
+            <div class="form-grid">
+              <label class="field full">Task title<input id="taskTitle" type="text" maxlength="70" placeholder="e.g. Revise database normalization" required></label>
+              <label class="field">Subject
+                <select id="taskSubject">
+                  <option>Computer Science</option><option>Mathematics</option><option>English</option><option>Multimedia Systems</option><option>Other</option>
+                </select>
+              </label>
+              <label class="field">Due date<input id="taskDate" type="date" required></label>
+            </div>
+            <div class="form-actions"><button type="button" class="text-button" id="cancelTask">Cancel</button><button class="primary-button" type="submit">Save task</button></div>
+          </form>
+          <div class="task-toolbar">
+            <div class="filter-tabs" role="group" aria-label="Filter tasks">
+              <button class="filter-tab active" data-filter="all">All</button>
+              <button class="filter-tab" data-filter="pending">Pending</button>
+              <button class="filter-tab" data-filter="completed">Completed</button>
+            </div>
+            <span class="task-total" id="taskTotal">0 tasks</span>
+          </div>
+          <div class="task-list" id="taskList" aria-live="polite"></div>
+        </section>
+
+        <div class="right-column">
+          <section class="panel focus-panel" id="focus">
+            <div class="panel-heading compact">
+              <div><div class="eyebrow">DEEP WORK</div><h2>Focus session</h2></div>
+              <span class="focus-badge">POMODORO</span>
+            </div>
+            <p class="panel-description">Work in focused intervals. Take breaks to recharge.</p>
+            <div class="timer-ring" id="timerRing">
+              <div class="timer-inner"><span id="timerMode">FOCUS TIME</span><strong id="timerDisplay">25:00</strong><small id="timerHint">Ready when you are</small></div>
+            </div>
+            <div class="timer-controls">
+              <button class="primary-button timer-start" id="timerStart">Start focus</button>
+              <button class="icon-button timer-reset" id="timerReset" aria-label="Reset timer" title="Reset timer">↺</button>
+            </div>
+            <div class="session-note"><span class="tiny-dot green-bg"></span> 25 min focus <span class="session-divider">·</span> 5 min break</div>
+          </section>
+
+          <section class="panel notes-panel" id="notes">
+            <div class="panel-heading compact">
+              <div><div class="eyebrow">DON'T FORGET</div><h2>Quick notes</h2></div>
+              <span class="notes-icon">✎</span>
+            </div>
+            <textarea id="quickNotes" placeholder="Write down an idea, reminder or something to revise..."></textarea>
+            <div class="notes-footer"><span id="notesStatus">Saved automatically</span><span>PRIVATE NOTES</span></div>
+          </section>
+        </div>
+      </div>
+      <footer class="footer"><b>Made with ❤️ by AMIT KUMAR</b> <span>✦</span> StudySpace · Student Study Planner</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
