@@ -1,83 +1,155 @@
-# StudySpace — Student Study Planner
+# StudySpace – Student Study Planner
 
-**Subject:** Multimedia Systems (3IBCA504)  
-**Project type:** Individual mini-project  
-**Technologies:** HTML5, CSS3, JavaScript (Vanilla)
+StudySpace is a simple and responsive web-based study planner designed to help students organize their academic tasks, manage study time, track progress, and maintain quick notes in one place.
 
-## 1. Project overview
-StudySpace is a responsive, dark-themed student study planner. It helps students organise academic tasks, monitor completion, focus using a Pomodoro timer, and save quick notes.
+The application provides an easy-to-use dashboard with task management, a Pomodoro focus timer, and a quick notes section to support better study planning and productivity.
 
-## 2. Main features
-- Add study tasks with a subject and due date.
+## Features
+
+### 1. Dashboard
+- Displays a personalized welcome message.
+- Shows the current date.
+- Displays completed tasks, pending tasks, and overall progress.
+- Provides a quick overview of study activities.
+
+### 2. Task Management
+- Add tasks with a title, subject, and due date.
 - Mark tasks as completed or pending.
-- Filter tasks: All, Pending, and Completed.
-- Delete individual tasks or clear all completed tasks.
-- Dashboard statistics: completed tasks, pending tasks, and overall progress.
-- Pomodoro focus timer (25-minute focus session and 5-minute break).
-- Quick notes that save automatically.
-- Responsive layout for desktop, tablet, and mobile screens.
-- Data persistence using browser `localStorage`.
+- Delete individual tasks.
+- Filter tasks by All, Pending, and Completed.
+- Clear all completed tasks.
+- Identify overdue tasks.
 
-## 3. Project files
-- `index.html` — page structure and content.
-- `style.css` — dark premium theme, layout, and responsive styling.
-- `script.js` — task management, statistics, timer, notes, and local storage.
+### 3. Focus Timer
+- 25-minute focus session.
+- 5-minute break session.
+- Start, pause, and reset timer controls.
+- Automatically switches between focus and break sessions when the timer finishes.
 
-## 4. How to run
-1. Extract the ZIP file.
-2. Open the `student_study_planner` folder.
-3. Double-click `index.html`, or open it in Chrome, Edge, or Firefox.
-4. Internet is needed only for the optional Google Fonts. The planner features work without it.
-5. Add a task, mark it complete, try the filters, use the focus timer, and type a note to demonstrate the project.
+### 4. Quick Notes
+- Write and save short study notes.
+- Automatically saves notes in the browser.
+- Keeps notes available when the application is reopened in the same browser.
 
-No installation, server, or database is required.
+### 5. Responsive Design
+- Clean and user-friendly interface.
+- Responsive layout for desktop, tablet, and mobile devices.
+- Simple navigation between application sections.
 
-## 5. How it works
-### HTML
-The HTML file defines the sidebar, dashboard, statistic cards, task form and list, focus timer, and notes area. Semantic sections and labels make the interface easier to understand and use.
+### 6. Data Storage
+- Uses browser LocalStorage to save tasks and notes.
+- Data remains available in the same browser unless its site data is cleared.
 
-### CSS
-CSS variables define the dark colour palette. Flexbox and CSS Grid organise the interface. Media queries adapt the layout for smaller screens. Transitions provide visual feedback.
+## Technologies Used
 
-### JavaScript
-JavaScript listens for user actions and updates the page:
-- Tasks are stored as objects in an array and rendered into the task list.
-- `localStorage` saves tasks and notes in the current browser.
-- Dashboard statistics are calculated from the task array.
-- The timer uses `setInterval()` to count down once per second.
-- Event delegation handles task completion and deletion.
+| Technology | Purpose |
+|---|---|
+| HTML5 | Structure of the application |
+| CSS3 | Styling and responsive layout |
+| JavaScript | Application functionality and interactivity |
+| LocalStorage | Saving tasks and notes in the browser |
+| Google Fonts | Typography |
 
-## 6. Testing checklist
-- [ ] Add a task with a title, subject, and due date.
-- [ ] Check that the task appears in the list.
-- [ ] Mark it completed and confirm the statistics update.
-- [ ] Test All, Pending, and Completed filters.
-- [ ] Delete a task and clear completed tasks.
-- [ ] Refresh the page and confirm tasks and notes remain saved.
-- [ ] Start, pause, and reset the focus timer.
-- [ ] Resize the browser to check the mobile layout.
+## Project Structure
 
-## 7. Limitations and future scope
-This version stores information only in the browser where it was entered. It does not have user accounts or cloud synchronisation. Future versions could add login, cloud storage, calendar integration, reminders, subject-wise charts, and a weekly timetable.
+```text
+Student_Study_Planner_Project/
+│
+├── .vscode/
+│   └── launch.json
+│
+└── student_study_planner/
+    ├── index.html
+    ├── style.css
+    ├── script.js
+    └── README.md
+```
 
-## 8. Conclusion
-StudySpace demonstrates how HTML, CSS, and JavaScript can be combined to build a useful, interactive, responsive web application. It encourages better time management and organised study habits.
+## Installation and Setup
 
-## 9. Viva questions with short answers
-1. **What is HTML?** HTML is the markup language used to structure web-page content.
-2. **What is CSS?** CSS controls the appearance and layout of HTML elements.
-3. **What is JavaScript?** JavaScript adds behaviour and interactivity to web pages.
-4. **What is the DOM?** The Document Object Model represents a web page as objects that JavaScript can access and modify.
-5. **What is an event listener?** It runs a function in response to an event such as a click or form submission.
-6. **What is localStorage?** It is browser storage that keeps key-value data after a page is refreshed.
-7. **What is a responsive website?** A website whose layout adapts to different screen sizes.
-8. **What is the Pomodoro technique?** A time-management method that alternates focused work intervals with short breaks.
-9. **What does `setInterval()` do?** It repeatedly runs a function after a specified time interval.
-10. **Why is `preventDefault()` used on the form?** It stops the browser's default form submission/reload so JavaScript can process the form.
+Follow these steps to run StudySpace on your computer.
 
-## 10. Student details to fill before submission
-- Student name: ______________________________
-- Roll number: _______________________________
-- Class/section: ______________________________
-- Submitted to: Mr. Prabhat Kumar
-- Subject: Multimedia Systems (3IBCA504)
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Amitrana-pixel/StudySpace-Student-Study-Planner.git
+```
+
+### Step 2: Open the Project Folder
+
+```bash
+cd StudySpace-Student-Study-Planner/student_study_planner
+```
+
+### Step 3: Run the Application
+
+Open the `index.html` file in your preferred web browser.
+
+You can also open the project folder in Visual Studio Code and use the Live Server extension to run the application.
+
+No backend server or database installation is required.
+
+## How to Use
+
+1. Open StudySpace in your web browser.
+2. View your study overview on the dashboard.
+3. Add a new task by entering its title, subject, and due date.
+4. Manage tasks by marking them complete, deleting them, or applying filters.
+5. Use the Focus Timer to organize study sessions and breaks.
+6. Write important information in the Quick Notes section.
+7. Track your study progress through the dashboard statistics.
+
+## Data Storage
+
+StudySpace uses the browser's LocalStorage feature to store application data.
+
+The application uses the following storage keys:
+
+| Storage Key | Description |
+|---|---|
+| `studyspace_tasks_v1` | Stores student tasks |
+| `studyspace_notes_v1` | Stores quick notes |
+
+All data is stored locally in the user's browser. The application does not use a cloud database or user authentication.
+
+## Project Limitations
+
+- Data is stored only in the local browser.
+- Tasks and notes are not synchronized across devices.
+- There is no user login or registration system.
+- There are no audio alarms or automatic reminder notifications.
+- Clearing browser site data may remove saved information.
+
+## Future Enhancements
+
+- User registration and login system.
+- Cloud-based data storage and synchronization.
+- Study reminders and notifications.
+- Calendar integration.
+- Study analytics and additional productivity features.
+
+## Project Information
+
+**Project Name:** StudySpace – Student Study Planner
+
+**Project Type:** Web-Based Application
+
+**Project Domain:** Web Development
+
+**Developed By:** Amit Kumar
+
+**Technologies:** HTML, CSS, JavaScript and LocalStorage
+
+## Author
+
+**Amit Kumar**
+
+GitHub: [@Amitrana-pixel](https://github.com/Amitrana-pixel)
+
+## Repository
+
+[StudySpace – Student Study Planner](https://github.com/Amitrana-pixel/StudySpace-Student-Study-Planner)
+
+---
+
+*StudySpace – Plan Better. Focus Better. Achieve More.*
